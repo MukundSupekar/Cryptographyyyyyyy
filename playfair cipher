@@ -1,0 +1,105 @@
+# Playfair Cipher
+
+def create_matrix(key):
+    # Combine I and J
+    key = key.upper().replace("J", "I")
+
+    # Remove duplicate letters from key
+    key = "".join(dict.fromkeys(ch for ch in key if ch.isalpha()))
+
+    # Add remaining alphabet letters except J
+    alphabet = "ABCDEFGHIKLMNOPQRSTUVWXYZ"
+
+    for ch in alphabet:
+        if ch not in key:
+            key += ch
+
+    # Create 5x5 matrix
+    return [list(key[i:i+5]) for i in range(0, 25, 5)]
+
+
+def prepare_text(text):
+    # Convert text to uppercase and replace J with I
+    text = "".join(ch for ch in text.upper() if ch.isalpha())
+    text = text.replace("J", "I")
+
+    result = ""
+    i = 0
+
+    # Prepare pairs and insert X for repeated letters
+    while i < len(text):
+        a = text[i]
+
+        if i + 1 >= len(text):
+            result += a + "X"
+            i += 1
+
+        elif text[i] == text[i + 1]:
+            result += a + "X"
+            i += 1
+
+        else:
+            result += a + text[i + 1]
+            i += 2
+
+    return result
+
+
+def playfair(text, matrix, encrypt=True):
+    result = ""
+
+    # Process two letters at a time
+    for i in range(0, len(text), 2):
+        a, b = text[i], text[i + 1]
+
+        # Find positions of both letters
+        r1, c1 = next((r, c) for r in range(5) for c in range(5)
+                      if matrix[r][c] == a)
+
+        r2, c2 = next((r, c) for r in range(5) for c in range(5)
+                      if matrix[r][c] == b)
+
+        # Encryption moves right; decryption moves left
+        shift = 1 if encrypt else -1
+
+        # Same row: move horizontally
+        if r1 == r2:
+            result += matrix[r1][(c1 + shift) % 5]
+            result += matrix[r2][(c2 + shift) % 5]
+
+        # Same column: move vertically
+        elif c1 == c2:
+            result += matrix[(r1 + shift) % 5][c1]
+            result += matrix[(r2 + shift) % 5][c2]
+
+        # Rectangle rule: exchange columns
+        else:
+            result += matrix[r1][c2]
+            result += matrix[r2][c1]
+
+    return result
+
+
+# User inputs
+key = input("Enter key: ")
+message = input("Enter message: ")
+
+# Create the Playfair matrix
+matrix = create_matrix(key)
+
+print("\nPlayfair Matrix:")
+for row in matrix:
+    print(" ".join(row))
+
+# Prepare message pairs
+prepared = prepare_text(message)
+
+# Encrypt
+encrypted = playfair(prepared, matrix, True)
+
+# Decrypt
+decrypted = playfair(encrypted, matrix, False)
+
+print("Prepared Text:", prepared)
+print("Encrypted Message:", encrypted)
+print("Decrypted Message:", decrypted)

@@ -1,0 +1,16 @@
+# MD5 Hash Algorithm
+
+import hashlib
+
+# User enters message
+text = input("Enter message: ")
+
+# Convert message to bytes
+data = text.encode()
+
+# Generate MD5 hash
+md5_hash = hashlib.md5(data).hexdigest()
+
+# Display hash value
+print("Original Message:", text)
+print("MD5 Hash:", md5_hash)

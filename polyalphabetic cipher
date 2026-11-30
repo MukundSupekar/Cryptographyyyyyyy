@@ -1,0 +1,54 @@
+# Vigenere / Polyalphabetic Cipher
+
+text = input("Enter message: ").upper()
+key = input("Enter keyword: ").upper()
+
+# Validate the key
+if not key.isalpha():
+    print("Key must contain only alphabets.")
+
+else:
+    result = ""
+    key_index = 0
+
+    # Encrypt or decrypt the message
+    for ch in text:
+        if ch.isalpha():
+
+            # Get the shift value from the keyword
+            shift = ord(key[key_index % len(key)]) - 65
+
+            # Calculate character position
+            value = ord(ch) - 65
+
+            # Encryption formula
+            encrypted_char = chr((value + shift) % 26 + 65)
+
+            result += encrypted_char
+
+            # Move to next keyword character
+            key_index += 1
+
+        else:
+            # Preserve spaces and special characters
+            result += ch
+
+    print("Encrypted Message:", result)
+
+    # Decrypt using the same key
+    decrypted = ""
+    key_index = 0
+
+    for ch in result:
+        if ch.isalpha():
+            shift = ord(key[key_index % len(key)]) - 65
+
+            # Decryption subtracts the key shift
+            decrypted_char = chr((ord(ch) - 65 - shift) % 26 + 65)
+
+            decrypted += decrypted_char
+            key_index += 1
+        else:
+            decrypted += ch
+
+    print("Decrypted Message:", decrypted)

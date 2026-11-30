@@ -1,0 +1,35 @@
+# Caesar Cipher - Encryption and Decryption
+
+text = input("Enter the message: ")
+shift = int(input("Enter shift value: "))
+
+# Function to encrypt or decrypt the message
+def caesar_cipher(text, shift):
+    result = ""
+
+    # Process every character in the message
+    for ch in text:
+        # Check whether the character is uppercase
+        if ch.isupper():
+            # Shift uppercase letter within A-Z
+            result += chr((ord(ch) - 65 + shift) % 26 + 65)
+
+        # Check whether the character is lowercase
+        elif ch.islower():
+            # Shift lowercase letter within a-z
+            result += chr((ord(ch) - 97 + shift) % 26 + 97)
+
+        else:
+            # Keep spaces, digits and symbols unchanged
+            result += ch
+
+    return result
+
+# Encrypt by using the positive shift
+encrypted = caesar_cipher(text, shift)
+
+# Decrypt by using the negative shift
+decrypted = caesar_cipher(encrypted, -shift)
+
+print("Encrypted Message:", encrypted)
+print("Decrypted Message:", decrypted)

@@ -1,0 +1,34 @@
+# Monoalphabetic Cipher
+
+import string
+
+# Original alphabet
+alphabet = string.ascii_uppercase
+
+# User enters a substitution key of 26 unique letters
+key = input("Enter 26-letter substitution key: ").upper()
+
+# Validate the substitution key
+if len(key) != 26 or len(set(key)) != 26 or not key.isalpha():
+    print("Invalid key! Enter 26 unique alphabetic letters.")
+
+else:
+    text = input("Enter the message: ").upper()
+
+    # Create encryption and decryption dictionaries
+    encrypt_map = dict(zip(alphabet, key))
+    decrypt_map = dict(zip(key, alphabet))
+
+    encrypted = ""
+    decrypted = ""
+
+    # Encrypt the message character by character
+    for ch in text:
+        encrypted += encrypt_map.get(ch, ch)
+
+    # Decrypt the encrypted message
+    for ch in encrypted:
+        decrypted += decrypt_map.get(ch, ch)
+
+    print("Encrypted Message:", encrypted)
+    print("Decrypted Message:", decrypted)

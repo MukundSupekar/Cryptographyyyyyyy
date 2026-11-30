@@ -1,0 +1,46 @@
+# SHA Hash Algorithms
+
+import hashlib
+
+# User enters message
+text = input("Enter message: ")
+
+# Convert message into bytes
+data = text.encode()
+
+# Display algorithm choices
+print("\nSelect SHA Algorithm:")
+print("1. SHA-1")
+print("2. SHA-256")
+print("3. SHA-512")
+print("4. SHA3-256")
+
+choice = input("Enter choice: ")
+
+# Generate hash based on user selection
+if choice == "1":
+    result = hashlib.sha1(data).hexdigest()
+    algorithm = "SHA-1"
+
+elif choice == "2":
+    result = hashlib.sha256(data).hexdigest()
+    algorithm = "SHA-256"
+
+elif choice == "3":
+    result = hashlib.sha512(data).hexdigest()
+    algorithm = "SHA-512"
+
+elif choice == "4":
+    result = hashlib.sha3_256(data).hexdigest()
+    algorithm = "SHA3-256"
+
+else:
+    result = None
+    algorithm = None
+    print("Invalid choice!")
+
+# Print hash result
+if result is not None:
+    print("Original Message:", text)
+    print("Algorithm:", algorithm)
+    print("Hash Value:", result)

@@ -1,0 +1,67 @@
+# Rail Fence Cipher
+
+text = input("Enter message: ").replace(" ", "")
+rails = int(input("Enter number of rails: "))
+
+# Validate number of rails
+if rails < 2:
+    print("Number of rails must be at least 2.")
+
+else:
+    # Create empty rail lists
+    fence = [""] * rails
+
+    row = 0
+    direction = 1
+
+    # Place characters in zigzag pattern
+    for ch in text:
+        fence[row] += ch
+
+        # Change direction at the top or bottom rail
+        if row == 0:
+            direction = 1
+        elif row == rails - 1:
+            direction = -1
+
+        # Move to the next rail
+        row += direction
+
+    # Read each rail to create ciphertext
+    encrypted = "".join(fence)
+
+    print("Encrypted Message:", encrypted)
+
+    # Decryption: recreate zigzag rail positions
+    pattern = []
+    row = 0
+    direction = 1
+
+    for i in range(len(text)):
+        pattern.append(row)
+
+        if row == 0:
+            direction = 1
+        elif row == rails - 1:
+            direction = -1
+
+        row += direction
+
+    # Count characters in each rail
+    counts = [pattern.count(r) for r in range(rails)]
+
+    # Split ciphertext into individual rail sections
+    rail_data = []
+    start = 0
+
+    for count in counts:
+        rail_data.append(list(encrypted[start:start + count]))
+        start += count
+
+    # Reconstruct original message
+    decrypted = ""
+
+    for rail in pattern:
+        decrypted += rail_data[rail].pop(0)
+
+    print("Decrypted Message:", decrypted)

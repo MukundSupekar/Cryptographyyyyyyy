@@ -1,0 +1,42 @@
+# AES Encryption and Decryption using CBC mode
+
+from Crypto.Cipher import AES
+from Crypto.Random import get_random_bytes
+from Crypto.Util.Padding import pad, unpad
+
+# User enters a 16-byte key for AES-128
+key = input("Enter AES key (16 characters): ").encode()
+
+# Check key length
+if len(key) != 16:
+    print("Key must be exactly 16 bytes for AES-128.")
+
+else:
+    # User enters plaintext
+    text = input("Enter message: ").encode()
+
+    # Generate a random initialization vector
+    iv = get_random_bytes(16)
+
+    # Create AES encryption object
+    cipher = AES.new(key, AES.MODE_CBC, iv)
+
+    # Pad plaintext to AES block size
+    padded_text = pad(text, AES.block_size)
+
+    # Encrypt plaintext
+    encrypted = cipher.encrypt(padded_text)
+
+    print("IV:", iv.hex())
+    print("Encrypted Message:", encrypted.hex())
+
+    # Create AES decryption object using same key and IV
+    decrypt_cipher = AES.new(key, AES.MODE_CBC, iv)
+
+    # Decrypt ciphertext
+    decrypted_padded = decrypt_cipher.decrypt(encrypted)
+
+    # Remove padding
+    decrypted = unpad(decrypted_padded, AES.block_size)
+
+    print("Decrypted Message:", decrypted.decode())

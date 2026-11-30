@@ -1,0 +1,42 @@
+# DES Encryption and Decryption using CBC mode
+
+from Crypto.Cipher import DES
+from Crypto.Random import get_random_bytes
+from Crypto.Util.Padding import pad, unpad
+
+# User enters an 8-byte key
+key = input("Enter DES key (8 characters): ").encode()
+
+# Check key length
+if len(key) != 8:
+    print("DES key must be exactly 8 bytes.")
+
+else:
+    # User enters message
+    text = input("Enter message: ").encode()
+
+    # Generate random initialization vector
+    iv = get_random_bytes(8)
+
+    # Create DES encryption object
+    cipher = DES.new(key, DES.MODE_CBC, iv)
+
+    # Pad message to DES block size
+    padded_text = pad(text, DES.block_size)
+
+    # Encrypt message
+    encrypted = cipher.encrypt(padded_text)
+
+    print("IV:", iv.hex())
+    print("Encrypted Message:", encrypted.hex())
+
+    # Create decryption object
+    decrypt_cipher = DES.new(key, DES.MODE_CBC, iv)
+
+    # Decrypt ciphertext
+    decrypted_padded = decrypt_cipher.decrypt(encrypted)
+
+    # Remove padding
+    decrypted = unpad(decrypted_padded, DES.block_size)
+
+    print("Decrypted Message:", decrypted.decode())

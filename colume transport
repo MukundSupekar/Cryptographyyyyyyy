@@ -1,0 +1,61 @@
+# Columnar Transposition Cipher
+import math
+text = input("Enter message: ").replace(" ", "").upper()
+key = input("Enter keyword: ").upper()
+
+# Validate keyword
+if not key.isalpha():
+    print("Keyword must contain only alphabets.")
+
+else:
+    columns = len(key)
+
+    # Sort key positions alphabetically
+    order = sorted(range(columns), key=lambda i: (key[i], i))
+
+    # Calculate rows
+    rows = math.ceil(len(text) / columns)
+
+    # Add padding to complete the table
+    padded = text.ljust(rows * columns, "X")
+
+    # Create matrix row by row
+    matrix = []
+
+    for i in range(rows):
+        matrix.append(list(padded[i * columns:(i + 1) * columns]))
+
+    print("\nEncryption Matrix:")
+    for row in matrix:
+        print(row)
+
+    # Read columns in sorted keyword order
+    encrypted = ""
+
+    for col in order:
+        for row in matrix:
+            encrypted += row[col]
+
+    print("Encrypted Message:", encrypted)
+
+    # Decryption
+    decrypted_matrix = [[""] * columns for _ in range(rows)]
+
+    index = 0
+
+    # Fill columns using ciphertext
+    for col in order:
+        for row in range(rows):
+            decrypted_matrix[row][col] = encrypted[index]
+            index += 1
+
+    # Read rows to recover plaintext
+    decrypted = ""
+
+    for row in decrypted_matrix:
+        decrypted += "".join(row)
+
+    # Remove padding X from the end
+    decrypted = decrypted.rstrip("X")
+
+    print("Decrypted Message:", decrypted)
